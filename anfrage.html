@@ -103,6 +103,7 @@
                                 <option value="Angebots-Check Photovoltaik" data-k="pv-angebotscheck">Angebots-Check Photovoltaik</option>
                                 <option value="Angebotscheck Handwerkerangebote" data-k="angebotscheck">Angebotscheck für Handwerkerangebote</option>
                                 <option value="Lüftungskonzept DIN 1946-6" data-k="lueftung">Lüftungskonzept nach DIN 1946-6</option>
+                                <option value="Thermografie-Check" data-k="thermografie">Thermografie-Check</option>
                             </select>
                         </div>
                         <div class="form-group" style="display: grid; grid-template-columns: 8rem 1fr; gap: 0.75rem;">
@@ -357,6 +358,34 @@
                         </div>
                     </fieldset>
 
+                    <!-- 2f. Thermografie-Check -->
+                    <fieldset class="anfrage__block" data-product="thermografie" hidden>
+                        <h2>Thermografie-Check</h2>
+                        <details class="scope">
+                            <summary>Was ist enthalten?</summary>
+                            <p><strong>Enthalten:</strong> Qualitative Wärmebildaufnahme in der Heizperiode (Oktober bis März): Außenaufnahmen aller Fassaden und des Dachs (soweit einsehbar), Innenaufnahmen an bis zu vier Stellen, Kurzbericht mit kommentierten Aufnahmen zu Wärmebrücken, Dämmlücken und Undichtheiten sowie Empfehlung der nächsten Schritte.</p>
+                            <p><strong>Nicht enthalten:</strong> gutachterliche oder quantitative Thermografie (z. B. U-Wert-Bestimmung), Luftdichtheitsmessung, Feuchte- oder Schimmelmessung und die Verwendung als Mängelnachweis gegenüber Dritten.</p>
+                            <p><strong>Termin:</strong> wetterabhängig. Eine Verschiebung aus Witterungsgründen ist für Sie kostenfrei.</p>
+                        </details>
+                        <div class="form-group">
+                            <label for="th-gebaeude" class="form-label">Gebäudeart *</label>
+                            <select id="th-gebaeude" name="Gebäudeart" class="form-select" data-q="gebaeude" required>
+                                <option value="" data-k="" selected>Bitte wählen</option>
+                                <option value="Ein- oder Zweifamilienhaus" data-k="efh">Ein- oder Zweifamilienhaus (auch Doppel- oder Reihenhaus)</option>
+                                <option value="Mehrfamilienhaus" data-k="mfh">Mehrfamilienhaus (ab 3 Wohnungen)</option>
+                                <option value="Gewerblich genutzt" data-k="gewerbe">Ganz oder teilweise gewerblich genutzt</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="th-beheizt" class="form-label">Ist das Gebäude bewohnt und durchgehend beheizt? *</label>
+                            <select id="th-beheizt" name="Gebäude beheizt" class="form-select" data-q="beheizt" required>
+                                <option value="" data-k="" selected>Bitte wählen</option>
+                                <option value="Ja" data-k="ja">Ja</option>
+                                <option value="Nein (z. B. Leerstand)" data-k="nein">Nein, z. B. Leerstand</option>
+                            </select>
+                        </div>
+                    </fieldset>
+
                     <!-- 3. Ergebnis -->
                     <div class="result" id="result" aria-live="polite" hidden></div>
 
@@ -484,12 +513,13 @@
                 hydrKlein: 450, hydrGross: 550,
                 foerderservice: 280,
                 pvKonzept: 590, pvKonzeptZusatz: 400,
-                pvAngebotscheck: 330, angebotscheck: 240, lueftung: 390
+                pvAngebotscheck: 330, angebotscheck: 240, lueftung: 390,
+                thermografie: 390
             }
         };
         var TITEL = {
             'paket-a': 'Heizungstausch-Paket', 'pv-konzept': 'PV-Konzept', 'pv-angebotscheck': 'Angebots-Check PV',
-            'angebotscheck': 'Angebotscheck', 'lueftung': 'Lüftungskonzept'
+            'angebotscheck': 'Angebotscheck', 'lueftung': 'Lüftungskonzept', 'thermografie': 'Thermografie-Check'
         };
 
         // BEGIN_LOGIC (reine Funktion, ohne DOM)
@@ -575,6 +605,17 @@
                 if (r.reasons.length) { r.state = 'individuell'; return r; }
                 line('Lüftungskonzept nach DIN 1946-6', '8.5', C.preis.lueftung);
                 if (a.plaene === 'nein') line('Aufnahme vor Ort (ohne Pläne)', 'Aufnahme', C.aufmassLueftung);
+                r.state = 'festpreis'; return r;
+            }
+            if (product === 'thermografie') {
+                if (!need(['gebaeude', 'beheizt']) || !plzOk()) return r;
+                if (a.gebaeude !== 'efh') r.reasons.push('Für Mehrfamilienhäuser und gewerblich genutzte Gebäude erstelle ich ein individuelles Angebot.');
+                if (!inArea()) r.reasons.push('Vor Ort bin ich im Landkreis Böblingen und im direkt angrenzenden Raum Stuttgart. Ob ein Termin bei Ihnen möglich ist, prüfe ich individuell.');
+                if (r.reasons.length) { r.state = 'individuell'; return r; }
+                line('Thermografie-Check', '8.7', C.preis.thermografie);
+                r.hints.push('Die Aufnahmen sind nur in der Heizperiode von Oktober bis März aussagekräftig. Der Termin ist wetterabhängig: Außen sollte es deutlich kälter sein, trocken und ohne direkte Sonne. Eine Verschiebung aus Witterungsgründen ist für Sie kostenfrei.');
+                if (a.beheizt === 'nein') r.hints.push('Für aussagekräftige Aufnahmen muss das Gebäude vorher mindestens 24 Stunden gleichmäßig beheizt sein (ca. 20 °C).');
+                r.hints.push('Der Thermografie-Check ist eine qualitative Aufnahme. Er ersetzt kein Gutachten und eignet sich nicht als Mängelnachweis gegenüber Dritten.');
                 r.state = 'festpreis'; return r;
             }
             return r;
