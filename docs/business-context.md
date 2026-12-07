@@ -24,7 +24,7 @@ Stabile Business-Fakten für die Arbeit an der Website. Konkrete Förderdetails,
 ## Zielgruppe
 
 - **Primär:** private Eigenheimbesitzer (EFH/ZFH), Premium-Segment, Raum Stuttgart/Böblingen, viele aus der Automobilbranche
-- Einzugsgebiet: Böblingen, Sindelfingen, Herrenberg, Holzgerlingen, Leonberg, Stuttgart
+- Einzugsgebiet: Böblingen, Sindelfingen, Herrenberg, Holzgerlingen, Leonberg, Stuttgart; erweitert Richtung Tübingen und Calw (je ca. 30 Min.)
 - Typische Objekte: Bestandsgebäude der 60er- bis 90er-Jahre
 - **Sekundär:** Handwerksbetriebe als Partner (SHK/Heizungsbau, Fensterbau, Dach, Fassade/Stuckateure) — eigene Seite partner.html; Prinzip: „Ihre Kunden bleiben Ihre Kunden"
 
@@ -53,6 +53,6 @@ Stabile Business-Fakten für die Arbeit an der Website. Konkrete Förderdetails,
 ## SEO-Fokus
 
 - Kernbegriffe: Energieberater Böblingen, Energieberatung Böblingen, individueller Sanierungsfahrplan / iSFP, Heizlastberechnung, hydraulischer Abgleich, Baubegleitung
-- Regional: Sindelfingen, Herrenberg, Holzgerlingen, Leonberg, Stuttgart
+- Regional: Sindelfingen, Herrenberg, Holzgerlingen, Leonberg, Stuttgart, Tübingen, Calw (Ortsseiten: energieberatung-<ort>.html)
 - Zielbegriff zusätzlich: „KfW 458" / „KfW 458 Antrag" — kommt im Website-Content bisher **nicht** vor (dort nur „KfW-Heizungsförderung"), bewusste Content-Lücke für später
 - Infrastruktur: sitemap.xml, robots.txt, Google Search Console verifiziert, Schema.org (ProfessionalService, FAQPage), GoatCounter-Analytics
