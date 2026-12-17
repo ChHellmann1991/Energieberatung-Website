@@ -362,7 +362,7 @@ Neuer Eintrag `https://www.energie-hellmann.de/nichtwohngebaeude.html`, priority
 
 Abweichungen bei der Umsetzung, der Spezifikationstext oben bleibt unverändert:
 
-- **Seitenzahl:** Es gab 15 Seiten mit Nav und Footer (nicht 17); mit `nichtwohngebaeude.html` sind es 16. `CLAUDE.md` und `AGENTS.md` nennen daher „aktuell 16" statt „aktuell 18".
+- **Seitenzahl:** Bei der Umsetzung gab es 15 Seiten mit Nav und Footer (nicht 17); mit `nichtwohngebaeude.html` und den parallel entstandenen Ortsseiten Tübingen und Calw sind es 18 – so steht es in `CLAUDE.md` und `AGENTS.md`.
 - **`anfrage.html`:** inhaltlich unverändert, nur Nav- und Footer-Link aus 5.1/5.2 ergänzt.
 - **Navigation:** Mit sieben Links plus Button passte die Desktop-Nav erst ab 1280 px in eine Zeile. Mobile-Menü deshalb bis 1279 px (vorher 1099 px), ab 1280 px engere Abstände (16 statt 24 px) und Kopfbereich bis 1320 px breit (Freigabe des Inhabers, 17.12.2026). Bei 1024 px greift das Mobile-Menü.
 - **Neue Seite:** H1 skaliert auf schmalen Bildschirmen (`min(48px, 8.5vw)`), damit „Nichtwohngebäude" nicht überläuft; die dena-Vertrauenszeile steht unter dem Logo; die vier Preisboxen stehen ab ca. 900 px im Raster 2 × 2.

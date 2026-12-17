@@ -16,8 +16,8 @@ Website für Ingenieurbüro Hellmann (Energieberatung, Böblingen) — live unte
 
 ```
 *.html              Seiten flach im Root (index, leistungen, nichtwohngebaeude, referenzen, partner, ueber-mich, kontakt,
-                    energieausweis, photovoltaik, anfrage, impressum, datenschutz + 4 Ortsseiten:
-                    energieberatung-sindelfingen/-herrenberg/-leonberg/-holzgerlingen)
+                    energieausweis, photovoltaik, anfrage, impressum, datenschutz + 6 Ortsseiten:
+                    energieberatung-sindelfingen/-herrenberg/-leonberg/-holzgerlingen/-tuebingen/-calw)
 css/style.css       Einziges Stylesheet (Designsystem mit CSS-Variablen, CRLF-Zeilenenden)
 js/main.js          Einziges Script (Mobile-Menü, Scroll-Animationen, Formular-Feedback)
 fonts/              Inter lokal gehostet (datenschutzkonform — kein Google Fonts!)
@@ -33,7 +33,7 @@ robots.txt, sitemap.xml, google*.html   SEO / Search Console
 ## Konventionen
 
 - **Dateinamen:** Seiten kleingeschrieben, deutsch, flach im Root (`leistungen.html`), Umlaute umschrieben (`ueber-mich.html`).
-- **Kein Templating:** Header/Nav/Footer sind auf jeder Seite dupliziert. Bei Änderungen daran **alle Seiten mit Nav/Footer (aktuell 16)** konsistent anpassen (Ausnahme: `google*.html`).
+- **Kein Templating:** Header/Nav/Footer sind auf jeder Seite dupliziert. Bei Änderungen daran **alle Seiten mit Nav/Footer (aktuell 18)** konsistent anpassen (Ausnahme: `google*.html`).
 - **CSS:** BEM-artige Klassennamen (`hero__title`, `nav__link--active`, `btn btn--primary`). Farben/Abstände nur über CSS-Variablen aus `:root` in [css/style.css](css/style.css). Variablennamen sind lowercase (`--color-primary`, nicht `--Color-primary`).
 - **JS:** Vanilla JS, alles in [js/main.js](js/main.js), keine Libraries.
 - **Neue Seite anlegen:** individuellen `<title>`, `meta description`, `rel="canonical"` und OG-Tags setzen; Nav + Footer auf **allen** Seiten ergänzen; in [sitemap.xml](sitemap.xml) eintragen.
