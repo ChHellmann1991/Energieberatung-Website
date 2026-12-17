@@ -15,8 +15,9 @@ Website für Ingenieurbüro Hellmann (Energieberatung, Böblingen) — live unte
 ### Ordnerstruktur
 
 ```
-*.html              Seiten flach im Root (index, leistungen, referenzen, partner, ueber-mich, kontakt,
-                    energieausweis, photovoltaik, impressum, datenschutz)
+*.html              Seiten flach im Root (index, leistungen, nichtwohngebaeude, referenzen, partner, ueber-mich,
+                    kontakt, anfrage, energieausweis, photovoltaik, impressum, datenschutz sowie die Ortsseiten
+                    energieberatung-sindelfingen, -herrenberg, -holzgerlingen, -leonberg)
 css/style.css       Einziges Stylesheet (Designsystem mit CSS-Variablen, CRLF-Zeilenenden)
 js/main.js          Einziges Script (Mobile-Menü, Scroll-Animationen, Formular-Feedback)
 fonts/              Inter lokal gehostet (datenschutzkonform — kein Google Fonts!)
@@ -32,12 +33,12 @@ robots.txt, sitemap.xml, google*.html   SEO / Search Console
 ## Konventionen
 
 - **Dateinamen:** Seiten kleingeschrieben, deutsch, flach im Root (`leistungen.html`), Umlaute umschrieben (`ueber-mich.html`).
-- **Kein Templating:** Header/Nav/Footer sind auf jeder Seite dupliziert. Bei Änderungen daran **alle 10 Seiten** konsistent anpassen.
+- **Kein Templating:** Header/Nav/Footer sind auf jeder Seite dupliziert. Bei Änderungen daran **alle Seiten mit Nav/Footer (aktuell 16)** konsistent anpassen (Ausnahme: `google*.html`).
 - **CSS:** BEM-artige Klassennamen (`hero__title`, `nav__link--active`, `btn btn--primary`). Farben/Abstände nur über CSS-Variablen aus `:root` in [css/style.css](css/style.css). Variablennamen sind lowercase (`--color-primary`, nicht `--Color-primary`).
 - **JS:** Vanilla JS, alles in [js/main.js](js/main.js), keine Libraries.
 - **Neue Seite anlegen:** individuellen `<title>`, `meta description`, `rel="canonical"` und OG-Tags setzen; Nav + Footer auf **allen** Seiten ergänzen; in [sitemap.xml](sitemap.xml) eintragen.
 - **Bilder:** immer mit sinnvollem `alt`-Text (Bestand ist vollständig — so halten).
-- **Strukturierte Daten:** Schema.org `ProfessionalService` auf index.html, `FAQPage` auf leistungen.html und energieausweis.html — bei Adress-/Leistungs-/FAQ-Änderungen mitpflegen.
+- **Strukturierte Daten:** Schema.org `ProfessionalService` auf index.html, `FAQPage` auf leistungen.html, energieausweis.html und nichtwohngebaeude.html (dort zusätzlich `Service` und `BreadcrumbList`) — bei Adress-/Leistungs-/FAQ-Änderungen mitpflegen.
 - **Datenschutz-Prinzip:** Fonts lokal, Analytics nur GoatCounter, Formular via Web3Forms. Keine Google-Fonts-, CDN- oder Tracking-Einbindungen, die Daten an Dritte senden.
 
 ## Ton & Sprache
@@ -50,7 +51,7 @@ robots.txt, sitemap.xml, google*.html   SEO / Search Console
 ## Bekannte Besonderheiten / Stolperfallen
 
 - **Deployment ist rein manuell** (git push). Es gibt keine Tests, keinen Linter, keine Link-Prüfung — nichts läuft automatisch.
-- **FAQ doppelt gepflegt:** Die FAQs in [leistungen.html](leistungen.html) und [energieausweis.html](energieausweis.html) existieren zweimal — als JSON-LD (`FAQPage`) im `<head>` und als sichtbare Sektion. Beide müssen synchron bleiben (Google verlangt sichtbaren Inhalt für FAQ-Markup).
+- **FAQ doppelt gepflegt:** Die FAQs in [leistungen.html](leistungen.html), [energieausweis.html](energieausweis.html) und [nichtwohngebaeude.html](nichtwohngebaeude.html) existieren zweimal — als JSON-LD (`FAQPage`) im `<head>` und als sichtbare Sektion. Beide müssen synchron bleiben (Google verlangt sichtbaren Inhalt für FAQ-Markup).
 - **Performance:** Bilder unoptimiert (`hero.png` ~940 KB, `logo.png` ~471 KB, `profil.png` ~303 KB), kein `loading="lazy"`, keine `width`/`height`-Attribute, kein WebP. Größter Optimierungshebel.
 - **Barrierefreiheit:** solide Basis, aber kein Skip-Link, `aria-expanded` fehlt am Mobile-Menü-Button, Emoji-Icons nicht als dekorativ markiert.
 - **Bug:** [index.html](index.html) enthält einmal `var(--Color-primary)` (großes C) — Variable greift nicht.

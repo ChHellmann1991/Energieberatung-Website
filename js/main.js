@@ -82,6 +82,16 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // NWG form: preselect service via ?leistung=<key>
+    const nwgLeistung = document.getElementById('nwg-leistung');
+    if (nwgLeistung) {
+        const key = new URLSearchParams(window.location.search).get('leistung');
+        if (key) {
+            const option = nwgLeistung.querySelector('option[data-k="' + CSS.escape(key) + '"]');
+            if (option) option.selected = true;
+        }
+    }
+
     // Animate elements on scroll (simple fade-in)
     const observerOptions = {
         threshold: 0.1,
