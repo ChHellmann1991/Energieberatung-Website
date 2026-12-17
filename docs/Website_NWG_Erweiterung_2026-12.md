@@ -10,7 +10,6 @@
 - Erst im **Plan Mode** arbeiten: CLAUDE.md, `docs/business-context.md` und diese Datei lesen, Plan mit Dateiliste vorlegen, dann umsetzen.
 - Statische Site: bestehende Klassen, Kachel- und Preisbox-Muster, Inline-Style-Konventionen und Designsprache wiederverwenden. Keine Frameworks, keine neuen Abhängigkeiten.
 - **Nav und Footer sind auf allen 17 Seiten dupliziert** (nicht 10, wie CLAUDE.md noch sagt). Ausnahme: `google2bbd0c286fe9c379.html`.
-  *Korrektur bei der Umsetzung (17.12.2026): Es waren 15 Seiten mit Nav und Footer, mit `nichtwohngebaeude.html` sind es 16.*
 - **Rechts- und Förderaussagen nur aus Abschnitt 2 übernehmen.** Keine eigenen Zahlen, keine Förderquoten oder Höchstbeträge ergänzen, auch nicht aus eigener Recherche.
 - **Preise nur aus Abschnitt 0.** Sind Pflichtfelder leer: stoppen und nachfragen.
 - Kein `git push` ohne ausdrückliche Freigabe.
@@ -36,7 +35,7 @@ Herleitung (17.12.2026): zuerst Marktorientierung (NWG-Bedarfsausweis online ca.
 
 ### Bestätigungen
 
-- [x] Ausstellungsberechtigung für NWG-Energieausweise nach § 88 GModG geprüft (NWG-Fortbildungszertifikat; Abs. 3: Schulung nur für Wohngebäude berechtigt nur zu Wohngebäude-Ausweisen). *Vom Inhaber bestätigt am 17.12.2026.*
+- [x] Ausstellungsberechtigung für NWG-Energieausweise nach § 88 GModG geprüft – positiv (Inhaber, 17.12.2026).
 - [x] Kategoriebezeichnungen aus dem dena-Profil übernommen (Stand 17.12.2026, siehe 4.1 und 5.10).
 
 **Regel für den Agenten:** Vor jedem Commit `grep -rn "{{" --include=*.html .` → muss leer sein.
@@ -76,8 +75,8 @@ Herleitung (17.12.2026): zuerst Marktorientierung (NWG-Bedarfsausweis online ca.
 | Datei | Änderung |
 |---|---|
 | `nichtwohngebaeude.html` | **NEU** – Landingpage (Abschnitt 4) |
-| alle Seiten mit Nav | Nav-Link „Für Unternehmen" (5.1) |
-| alle Seiten mit Footer | Footer-Link „Gewerbe & Nichtwohngebäude" (5.2) |
+| alle 17 Seiten mit Nav | Nav-Link „Für Unternehmen" (5.1) |
+| alle 17 Seiten mit Footer | Footer-Link „Gewerbe & Nichtwohngebäude" (5.2) |
 | `index.html` | 3. Kachel in der Zielgruppen-Weiche, Badge, JSON-LD (5.3) |
 | `energieausweis.html` | Tabellenzeilen, NWG-Abschnitt, 1 FAQ (5.4) |
 | `leistungen.html` | Teaser-Abschnitt, **keine** Änderung an Preistabelle/Preisboxen (5.5) |
@@ -86,7 +85,7 @@ Herleitung (17.12.2026): zuerst Marktorientierung (NWG-Bedarfsausweis online ca.
 | `kontakt.html` | Auswahloptionen (5.8) |
 | `sitemap.xml` | neue URL, lastmod (5.9) |
 | `docs/business-context.md`, `CLAUDE.md` | NWG-Kontext, Seitenzahl (5.10) |
-| `anfrage.html` | **unverändert** (bis auf Nav/Footer) |
+| `anfrage.html` | **unverändert** |
 
 ---
 
@@ -229,7 +228,7 @@ Vorauswahl per URL-Parameter `?leistung=<key>` (Buttons der Preisboxen verlinken
 
 ## 5. Änderungen an bestehenden Seiten
 
-### 5.1 Navigation (alle Seiten mit Nav)
+### 5.1 Navigation (alle 17 Seiten mit Nav)
 
 Vor dem Link „Für Handwerksbetriebe" einfügen. Suchmuster (Regex, weil auf `partner.html` `nav__link--active` gesetzt ist):
 `<a href="partner.html" class="nav__link[^"]*">Für Handwerksbetriebe</a>`
@@ -240,7 +239,7 @@ Einfügen davor (gleiche Einrückung):
 ```
 Danach prüfen: Desktop-Nav bei 1024 px und 1280 px ohne Umbruch/Überlauf (7 Links + CTA-Button), Mobile-Menü vollständig.
 
-### 5.2 Footer (alle Seiten mit Footer)
+### 5.2 Footer (alle 17 Seiten mit Footer)
 
 Suchen:
 ```html
@@ -305,7 +304,7 @@ Neuer Eintrag `https://www.energie-hellmann.de/nichtwohngebaeude.html`, priority
 ### 5.10 Doku
 
 - `docs/business-context.md`: neuer Abschnitt „Nichtwohngebäude (seit Dezember 2026)" mit stabilen Fakten: Listungskategorien (Energieberatung DIN 18599; BEG Nichtwohngebäude – Effizienzgebäude (KfW) und Einzelmaßnahmen: Wärmedämmung, Fenster/Türen/Sonnenschutz, Lüftung und Klima, Wärme und Kälte, Beleuchtung; Klimafreundlicher Neubau (KFN); nicht gelistet: Contracting-Orientierungsberatung, LCA-Zusatzqualifikation), Zielgruppe und Größe, Leistungen A–D, bewusst **nicht** angeboten (Energieaudit DIN EN 16247, Kühllast, Lichtplanung, Contracting-Orientierungsberatung), SEO-Begriffe (Energieausweis Gewerbe Böblingen, Energieausweis Nichtwohngebäude, Bedarfsausweis Gewerbe, Energieberatung Nichtwohngebäude Stuttgart, Energieberater Gewerbe Sindelfingen). Qualifikationszeile ergänzen. Keine Förderdetails.
-- `CLAUDE.md`: Seitenzahl auf „alle Seiten mit Nav/Footer (aktuell 16)"; Seitenliste in der Ordnerstruktur um `nichtwohngebaeude.html` und die Ortsseiten ergänzen; `FAQPage` auch auf `nichtwohngebaeude.html` vermerken.
+- `CLAUDE.md`: „alle 10 Seiten" → „alle Seiten mit Nav/Footer (aktuell 18)"; Seitenliste in der Ordnerstruktur um `nichtwohngebaeude.html` und die Ortsseiten ergänzen; `FAQPage` auch auf `nichtwohngebaeude.html` vermerken.
 
 ---
 
@@ -356,3 +355,14 @@ Neuer Eintrag `https://www.energie-hellmann.de/nichtwohngebaeude.html`, priority
 - **AGB:** Die aktuellen AGB sind verbraucherorientiert (Widerrufsbelehrung) – für Unternehmenskunden eine B2B-Fassung vorsehen.
 - **Kleinunternehmergrenze:** NWG-Aufträge erreichen die Umsatzgrenze schneller – Preisangaben ggf. ab 2028 mit Umsatzsteuer.
 - **Sichtbarkeit:** Google-Unternehmensprofil um NWG-Leistungen ergänzen, neue URL in der Search Console zur Indexierung einreichen, dena-Profil auf die neue Seite verlinken.
+
+---
+
+## 9. Umsetzungsnotizen (17.12.2026, Agent)
+
+Abweichungen bei der Umsetzung, der Spezifikationstext oben bleibt unverändert:
+
+- **Seitenzahl:** Es gab 15 Seiten mit Nav und Footer (nicht 17); mit `nichtwohngebaeude.html` sind es 16. `CLAUDE.md` und `AGENTS.md` nennen daher „aktuell 16" statt „aktuell 18".
+- **`anfrage.html`:** inhaltlich unverändert, nur Nav- und Footer-Link aus 5.1/5.2 ergänzt.
+- **Navigation:** Mit sieben Links plus Button passte die Desktop-Nav erst ab 1280 px in eine Zeile. Mobile-Menü deshalb bis 1279 px (vorher 1099 px), ab 1280 px engere Abstände (16 statt 24 px) und Kopfbereich bis 1320 px breit (Freigabe des Inhabers, 17.12.2026). Bei 1024 px greift das Mobile-Menü.
+- **Neue Seite:** H1 skaliert auf schmalen Bildschirmen (`min(48px, 8.5vw)`), damit „Nichtwohngebäude" nicht überläuft; die dena-Vertrauenszeile steht unter dem Logo; die vier Preisboxen stehen ab ca. 900 px im Raster 2 × 2.
