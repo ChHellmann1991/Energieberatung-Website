@@ -58,10 +58,11 @@ Dritte Säule neben Eigentümern und Handwerksbetrieben, eigene Seite `nichtwohn
 - **Zielgruppe:** KMU, Freiberufler, Praxen und Kanzleien, Handwerksbetriebe, Eigentümer von Wohn- und Geschäftshäusern; für Energieausweise zusätzlich Hausverwaltungen und Makler. Typische Größe 200–2.000 m², größere Objekte auf Anfrage. Region wie bei Wohngebäuden.
 - **Arbeitsweise:** Unterlagen zuerst, Begehung vor Ort nur, soweit für die Leistung nötig (nicht mit „ohne Ortstermin" werben).
 - **Leistungen:**
-  - A · Energiebedarfsausweis für Nichtwohn- und Mischgebäude (Wohn- und Geschäftshaus: ein gemeinsamer Ausweis mit Zonen)
-  - B · Pflichten-Check Nichtwohngebäude (Mindeststandards, Gebäudeautomation, Energieausweis), schriftlicher Kurzbericht
-  - C · Energieberatung für Nichtwohngebäude nach DIN V 18599
+  - A · Energiebedarfsausweis für Nichtwohn- und Mischgebäude (Wohn- und Geschäftshaus: ein gemeinsamer Ausweis mit Zonen); optional: Mindeststandard-Auswertung (Zusatz zum NWG-Bedarfsausweis, Festpreis)
+  - B · Pflichten-Check Nichtwohngebäude (Ersteinschätzung zu Mindeststandards, Gebäudeautomation, Energieausweis), schriftlicher Kurzbericht
+  - C · Energieberatung für Nichtwohngebäude nach DIN V 18599 (Abgleich mit Mindeststandards inklusive)
   - D · Heizung, Förderung und Baubegleitung (Heizlast, hydraulischer Abgleich, gewerbliche Bestätigungen für die KfW-Heizungsförderung für Unternehmen, Fachplanung und Baubegleitung für Einzelmaßnahmen)
+  - Stufenlogik: Pflichten-Check (Einschätzung) → Bedarfsausweis + Mindeststandard-Auswertung (Nachweis) → Energieberatung DIN V 18599 (Varianten mit Kosten und Wirtschaftlichkeit, Auswertung inklusive)
   - Aktuelle Preise: siehe nichtwohngebaeude.html (nicht hier duplizieren)
 - **Bewusst nicht angeboten:** Energieaudit DIN EN 16247, Kühllast, Lichtplanung, Contracting-Orientierungsberatung. Beleuchtung und Klimafreundlicher Neubau trotz Listung nicht bewerben.
 - **SEO-Begriffe:** Energieausweis Gewerbe Böblingen, Energieausweis Nichtwohngebäude, Bedarfsausweis Gewerbe, Energieberatung Nichtwohngebäude Stuttgart, Energieberater Gewerbe Sindelfingen
