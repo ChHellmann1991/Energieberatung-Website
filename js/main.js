@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Campaign parameters: carry utm_* from the address bar over to internal page links.
-    // Nothing is stored in the browser. anfrage.html writes the values into its hidden source field.
+    // Nothing is stored in the browser.
     const campaignParams = [];
     new URLSearchParams(window.location.search).forEach((value, key) => {
         if (['utm_source', 'utm_medium', 'utm_campaign', 'utm_term'].includes(key) && value) {
@@ -107,6 +107,17 @@ document.addEventListener('DOMContentLoaded', function () {
             campaignParams.forEach(([key, value]) => url.searchParams.set(key, value));
             link.href = url.href;
         });
+    }
+
+    // Hidden source field in the forms: ?quelle= and/or the campaign parameters,
+    // e.g. "google / cpc / ads-heizlast / heizlastberechnung"
+    const sourceField = document.querySelector('input[name="Quelle (Link)"]');
+    if (sourceField) {
+        const query = new URLSearchParams(window.location.search);
+        const campaign = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term']
+            .map(key => (query.get(key) || '').slice(0, 100)).filter(Boolean).join(' / ');
+        const source = (query.get('quelle') || '').slice(0, 60);
+        sourceField.value = [source, campaign].filter(Boolean).join(' | ') || '\u2013';
     }
 
     // Animate elements on scroll (simple fade-in)
