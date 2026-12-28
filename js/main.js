@@ -92,6 +92,23 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    // Campaign parameters: carry utm_* from the address bar over to internal page links.
+    // Nothing is stored in the browser. anfrage.html writes the values into its hidden source field.
+    const campaignParams = [];
+    new URLSearchParams(window.location.search).forEach((value, key) => {
+        if (['utm_source', 'utm_medium', 'utm_campaign', 'utm_term'].includes(key) && value) {
+            campaignParams.push([key, value]);
+        }
+    });
+    if (campaignParams.length) {
+        document.querySelectorAll('a[href]:not([href^="#"])').forEach(link => {
+            const url = new URL(link.href);
+            if (url.origin !== window.location.origin || !/(\/|\.html)$/.test(url.pathname)) return;
+            campaignParams.forEach(([key, value]) => url.searchParams.set(key, value));
+            link.href = url.href;
+        });
+    }
+
     // Animate elements on scroll (simple fade-in)
     const observerOptions = {
         threshold: 0.1,

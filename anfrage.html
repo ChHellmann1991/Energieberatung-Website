@@ -754,7 +754,11 @@
             document.getElementById('successMessage').hidden = false;
             return;
         }
-        document.getElementById('f-quelle').value = (params.get('quelle') || '').slice(0, 60) || '–';
+        // Quelle: ?quelle= und/oder UTM-Parameter der Anzeige, z. B. "google / cpc / ads-heizlast / heizlastberechnung"
+        var kampagne = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term'].map(function (k) {
+            return (params.get(k) || '').slice(0, 100);
+        }).filter(Boolean).join(' / ');
+        document.getElementById('f-quelle').value = [(params.get('quelle') || '').slice(0, 60), kampagne].filter(Boolean).join(' | ') || '–';
         var pre = params.get('leistung');
         if (pre) { for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].getAttribute('data-k') === pre) sel.selectedIndex = i; } }
         showProduct();
