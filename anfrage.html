@@ -754,7 +754,6 @@
             document.getElementById('successMessage').hidden = false;
             return;
         }
-        document.getElementById('f-quelle').value = (params.get('quelle') || '').slice(0, 60) || '–';
         var pre = params.get('leistung');
         if (pre) { for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].getAttribute('data-k') === pre) sel.selectedIndex = i; } }
         showProduct();
